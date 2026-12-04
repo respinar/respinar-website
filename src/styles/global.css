@@ -1,14 +1,26 @@
 @import 'tailwindcss';
 
+/* Light theme (default). Overridden below when <html> has the `dark` class. */
 @theme {
+  --color-brand-primary: #0284c7;
+  --color-brand-bg: #ffffff;
+  --color-brand-text: #0f172a;
+  --color-brand-muted: #64748b;
+  --color-brand-border: #e2e8f0;
+}
+
+.dark {
   --color-brand-primary: #04b3fc;
   --color-brand-bg: #070d14;
+  --color-brand-text: #f3f4f6;
   --color-brand-muted: #94a3b8;
   --color-brand-border: #1a2e40;
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 .logo-svg path {

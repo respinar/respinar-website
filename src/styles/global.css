@@ -1,29 +1,73 @@
+@import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 
-/* Light theme (default). Overridden below when <html> has the `dark` class. */
+/* Dark editor theme (default). Light IDE mode flips via the `light` class on <html>. */
 @theme {
-  --color-brand-primary: #0284c7;
-  --color-brand-bg: #ffffff;
-  --color-brand-text: #0f172a;
-  --color-brand-muted: #64748b;
-  --color-brand-border: #e2e8f0;
+  --font-sans:
+    'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas,
+    monospace;
+  --color-brand-primary: #04b3fc;
+  --color-brand-green: #9ece6a;
+  --color-brand-purple: #bb9af7;
+  --color-brand-orange: #ff9e64;
+  --color-brand-bg: #1a1b26;
+  --color-brand-surface: #1f2335;
+  --color-brand-text: #c0caf5;
+  --color-brand-muted: #565f89;
+  --color-brand-border: #2f334d;
 }
 
-.dark {
-  --color-brand-primary: #04b3fc;
-  --color-brand-bg: #070d14;
-  --color-brand-text: #f3f4f6;
-  --color-brand-muted: #94a3b8;
-  --color-brand-border: #1a2e40;
-  color-scheme: dark;
+.light {
+  --color-brand-primary: #0284c7;
+  --color-brand-green: #1a7f37;
+  --color-brand-purple: #8250df;
+  --color-brand-orange: #bc4c00;
+  --color-brand-bg: #f6f8fa;
+  --color-brand-surface: #ffffff;
+  --color-brand-text: #1f2328;
+  --color-brand-muted: #6e7781;
+  --color-brand-border: #d0d7de;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: color-mix(
+    in oklab,
+    var(--color-brand-primary) 30%,
+    transparent
+  );
 }
 
 .logo-svg path {
   transition: fill 0.3s;
   fill: #04b3fc;
+}
+
+.type-cursor {
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-cursor {
+    animation: none;
+  }
 }

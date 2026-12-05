@@ -2,7 +2,7 @@
 import ThemeToggle from "./ThemeToggle.astro";
 ---
 
-<header class="sticky top-0 z-50 bg-brand-bg border-b border-brand-border">
+<header class="bg-brand-bg">
   <div class="max-w-5xl mx-auto flex items-center justify-between px-4 py-4">
     <a href="#top" class="flex items-center gap-2">
       <svg class="logo-svg h-7 w-7" viewBox="0 0 33.867 33.867" xmlns="http://www.w3.org/2000/svg">
@@ -15,12 +15,12 @@ import ThemeToggle from "./ThemeToggle.astro";
           fill="#004260"
         />
       </svg>
-      <span class="font-semibold">Respinar</span>
+      <span class="font-semibold">respinar</span>
     </a>
     <nav class="flex items-center gap-6 text-sm text-brand-muted">
-      <a href="#about" class="hover:text-brand-primary transition">About</a>
-      <a href="#projects" class="hover:text-brand-primary transition">Projects</a>
-      <a href="#contact" class="hover:text-brand-primary transition">Contact</a>
+      <a href="#about" class="hover:text-brand-primary transition">./about</a>
+      <a href="#projects" class="hover:text-brand-primary transition">./projects</a>
+      <a href="#contact" class="hover:text-brand-primary transition">./contact</a>
       <ThemeToggle />
     </nav>
   </div>
